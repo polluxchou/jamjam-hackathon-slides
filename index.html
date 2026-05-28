@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wrath of Filch — Team Jamjam</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.5/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.5/dist/reveal.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;500;700&display=swap" />
+
+  <style>
+    /* =========================================================== */
+    /* Pitch-deck variant — big type, centered, one idea per slide   */
+    /* =========================================================== */
+    :root {
+      --ink: #2a1e0a;
+      --ink-soft: #6b4f2c;
+      --parch1: #e1c898;
+      --parch2: #c9ac76;
+      --parch3: #ad8e57;
+      --acc: #7a1f1f;
+      --gold: #c89a3a;
+      --candle: #ffd58a;
+    }
+
+    html, body { background: #1a0e02; height: 100%; }
+
+    /* Outer reveal container — full viewport, NO chrome */
+    .reveal {
+      font-family: "IM Fell English", Georgia, serif;
+      color: var(--ink);
+      height: 100vh;
+    }
+
+    /* Every slide: PARCHMENT BACKGROUND + flex-centered content. */
+    .reveal .slides section {
+      box-sizing: border-box;
+      padding: 0 7vw;
+      width: 100%;
+      height: 100%;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch' seed='11'/><feColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0 0.03  0 0 0 0.16 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),
+        radial-gradient(ellipse at 10% 12%, rgba(80,40,10,.20), transparent 22%),
+        radial-gradient(ellipse at 92% 18%, rgba(110,65,15,.18), transparent 20%),
+        radial-gradient(ellipse at 18% 88%, rgba(140,90,40,.15), transparent 22%),
+        radial-gradient(ellipse at 88% 90%, rgba(60,35,10,.20), transparent 22%),
+        radial-gradient(ellipse at 50% 50%, rgba(255,235,195,.42), transparent 65%),
+        linear-gradient(180deg, var(--parch1) 0%, var(--parch2) 55%, var(--parch3) 100%);
+      background-blend-mode: multiply, normal, normal, normal, normal, screen, normal;
+      box-shadow: inset 0 0 140px rgba(80,55,15,.45);
+    }
+
+    /* ============= Typography ============= */
+    .reveal h1 {
+      font-family: "IM Fell English SC", serif;
+      font-size: 6.5rem;
+      letter-spacing: 5px;
+      color: var(--ink);
+      line-height: 1.05;
+      text-shadow: 0 0 18px rgba(255,210,120,.6), 0 0 40px rgba(255,170,60,.35);
+      margin-bottom: 0.4em;
+    }
+    .reveal h2 {
+      font-family: "IM Fell English SC", serif;
+      font-size: 3.8rem;
+      letter-spacing: 3px;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 0.6em;
+    }
+    .reveal h3 {
+      font-family: "IM Fell English SC", serif;
+      font-size: 1.6rem;
+      letter-spacing: 1.8px;
+      color: var(--acc);
+      margin-bottom: 0.4em;
+    }
+    .reveal .kicker {
+      font-family: "IM Fell English SC", serif;
+      font-size: 1rem;
+      letter-spacing: 5px;
+      color: var(--acc);
+      text-transform: uppercase;
+      margin-bottom: 1em;
+      opacity: .8;
+    }
+    .reveal .sub {
+      font-style: italic;
+      font-size: 1.7rem;
+      color: var(--ink-soft);
+      letter-spacing: 1.5px;
+      max-width: 28em;
+      line-height: 1.4;
+    }
+    .reveal .hero-line {
+      font-family: "IM Fell English", Georgia, serif;
+      font-size: 2.4rem;
+      color: var(--ink);
+      line-height: 1.45;
+      max-width: 22em;
+      margin: 0.5em 0;
+    }
+    .reveal .body-line {
+      font-family: "IM Fell English", serif;
+      font-size: 1.4rem;
+      color: var(--ink);
+      line-height: 1.55;
+      max-width: 32em;
+      margin: 0.4em 0;
+    }
+    .reveal em { color: var(--ink-soft); font-style: italic; }
+    .reveal strong { color: var(--acc); font-weight: normal; }
+    .reveal code {
+      font-family: "JetBrains Mono", monospace;
+      background: rgba(40,25,8,.10);
+      padding: 1px 8px; border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    /* Cinematic big number / metric */
+    .metric {
+      display: inline-flex; flex-direction: column; align-items: center;
+      margin: 0 2.4rem;
+    }
+    .metric .num {
+      font-family: "IM Fell English SC", serif;
+      font-size: 5.6rem;
+      color: var(--acc);
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(255,210,120,.4);
+    }
+    .metric .lbl {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      letter-spacing: 1.5px;
+      margin-top: 0.4em;
+    }
+
+    /* Quote block (for the story slide) */
+    .quote-block {
+      max-width: 30em;
+      font-size: 2rem;
+      line-height: 1.5;
+      color: var(--ink);
+      font-style: italic;
+      position: relative;
+      padding: 0.4em 1em;
+    }
+    .quote-block::before, .quote-block::after {
+      content: "❝";
+      font-family: "IM Fell English SC", serif;
+      color: var(--acc);
+      font-size: 3rem;
+      position: absolute;
+      line-height: 1;
+      opacity: .55;
+    }
+    .quote-block::before { top: -0.2em; left: -0.1em; }
+    .quote-block::after  { content: "❞"; bottom: -0.5em; right: -0.1em; }
+
+    /* Quest-condition scroll */
+    .quest-card {
+      background: rgba(255,248,225,.55);
+      border: 2px dashed var(--acc);
+      padding: 24px 36px;
+      border-radius: 6px;
+      max-width: 30em;
+      margin: 1.4em auto 0;
+      text-align: left;
+    }
+    .quest-card .h {
+      font-family: "IM Fell English SC", serif;
+      font-size: 1.4rem;
+      color: var(--acc);
+      letter-spacing: 2.5px;
+      margin-bottom: 0.6em;
+      text-align: center;
+    }
+    .quest-card ul { list-style: none; padding: 0; }
+    .quest-card li {
+      font-style: italic;
+      font-size: 1.2rem;
+      padding: 6px 0 6px 32px;
+      position: relative;
+    }
+    .quest-card li::before {
+      content: "✦";
+      position: absolute; left: 8px;
+      color: var(--acc);
+    }
+
+    /* Cinematic full-flow diagram */
+    .arch-flow {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      max-width: 90vw;
+    }
+    .arch-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .arch-node {
+      background: rgba(255,248,225,.7);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: "IM Fell English SC", serif;
+      letter-spacing: 1px;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 8px rgba(60,35,10,.25);
+    }
+    .arch-node.acc { border-color: var(--acc); color: var(--acc); }
+    .arch-node.muted { opacity: .85; font-style: italic; }
+    .arch-node .small { display: block; font-size: 0.7rem; font-style: italic; color: var(--ink-soft); margin-top: 2px; }
+    .arch-arrow { color: var(--ink-soft); font-size: 1.8rem; line-height: 0.5; }
+    .arch-arrow-down { color: var(--ink-soft); font-size: 1.6rem; }
+
+    /* Tile grid (used on slide 4 and 6) */
+    .tiles {
+      display: grid;
+      gap: 22px;
+      max-width: 70vw;
+      width: 100%;
+      margin-top: 1.6em;
+    }
+    .tiles.c2 { grid-template-columns: 1fr 1fr; }
+    .tiles.c3 { grid-template-columns: repeat(3, 1fr); }
+    .tiles.c4 { grid-template-columns: repeat(4, 1fr); }
+    .tile {
+      background: rgba(255,248,225,.55);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 22px 24px;
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(60,35,10,.18);
+    }
+    .tile .h {
+      font-family: "IM Fell English SC", serif;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
+      color: var(--acc);
+      margin-bottom: 0.4em;
+    }
+    .tile .b {
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .tile .badge {
+      display: inline-block;
+      font-family: "IM Fell English SC", serif;
+      font-size: 0.75rem; letter-spacing: 1.5px;
+      color: var(--candle);
+      background: var(--ink);
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 0.5em;
+    }
+
+    /* State-machine simple diagram */
+    .fsm {
+      display: grid; grid-template-columns: repeat(4, auto);
+      gap: 6px 14px; align-items: center;
+      justify-content: center;
+      font-family: "IM Fell English SC", serif;
+      font-size: 1.05rem;
+      margin: 1em auto;
+      max-width: 36em;
+    }
+    .fsm .st {
+      background: rgba(255,248,225,.65);
+      border: 1.5px solid var(--ink);
+      padding: 6px 14px; border-radius: 6px;
+      color: var(--ink);
+    }
+    .fsm .st.start { background: var(--ink); color: var(--candle); }
+    .fsm .st.acc { border-color: var(--acc); color: var(--acc); }
+    .fsm .arr {
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    /* Pipeline (used in arch slide) */
+    .pipeline {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; flex-wrap: wrap;
+      max-width: 86vw;
+    }
+    .pipeline .step {
+      background: rgba(255,248,225,.6);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 12px 20px;
+      font-family: "IM Fell English SC", serif;
+      letter-spacing: 1px;
+      font-size: 1rem;
+      text-align: center;
+      min-width: 130px;
+    }
+    .pipeline .step.acc { border-color: var(--acc); color: var(--acc); }
+    .pipeline .step .small { font-size: 0.75rem; color: var(--ink-soft); font-style: italic; margin-top: 4px; }
+    .pipeline .gt { color: var(--ink-soft); font-size: 1.8rem; line-height: 1; }
+
+    /* Title slide team — open layout, no border (avoids the "name in a box"
+       connotation that reads as memorial framing in Chinese context). */
+    .team-frame {
+      display: inline-block;
+      padding: 18px 0 8px;
+      margin-top: 1.6em;
+      text-align: center;
+    }
+    .team-frame .label {
+      font-family: "IM Fell English SC", serif;
+      font-size: 0.85rem;
+      letter-spacing: 5px;
+      color: var(--ink-soft);
+      margin-bottom: 0.4em;
+      text-transform: uppercase;
+    }
+    .team-frame .name {
+      font-family: "IM Fell English SC", serif;
+      font-size: 2.6rem;
+      color: var(--acc);
+      letter-spacing: 7px;
+      margin-bottom: 0.55em;
+      text-shadow: 0 0 14px rgba(255,210,120,.45);
+    }
+    /* Decorative scroll dividers around the name (a flourish, not a frame) */
+    .team-frame .name::before,
+    .team-frame .name::after {
+      content: "❦";
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+      vertical-align: middle;
+      margin: 0 0.6em;
+      letter-spacing: 0;
+      opacity: .7;
+    }
+    .team-frame .members {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink);
+      letter-spacing: 2px;
+      line-height: 1.8;
+      max-width: 24em;
+      margin: 0 auto;
+    }
+    .reveal .tags { margin-top: 2em; }
+    .tag {
+      display: inline-block;
+      padding: 4px 14px;
+      margin: 0 6px;
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      font-family: "IM Fell English SC", serif;
+      font-size: 0.7rem;
+      letter-spacing: 1.6px;
+      color: var(--ink);
+      background: rgba(255,248,225,.5);
+    }
+
+    /* Slide footer (centered bottom strip) */
+    .pagefoot {
+      position: absolute;
+      bottom: 28px; left: 0; right: 0;
+      display: flex; justify-content: space-between;
+      padding: 0 5vw;
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      letter-spacing: 1.5px;
+    }
+
+    /* Code block for slide 9 */
+    .reveal pre {
+      font-family: "JetBrains Mono", monospace;
+      background: rgba(40,25,8,.12);
+      border-radius: 6px;
+      padding: 18px 22px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      text-align: left;
+      box-shadow: inset 0 0 0 1px rgba(80,55,20,.30);
+      max-width: 38em;
+    }
+    .reveal pre code { background: transparent; padding: 0; font-size: inherit; }
+
+    /* Two-column for slides that need it (centered) */
+    .duo {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: center;
+      width: 100%; max-width: 78vw;
+      margin-top: 1.2em;
+    }
+    .duo .col { text-align: left; }
+
+    /* Reveal chrome — make controls subtle */
+    .reveal .controls { color: var(--ink-soft); }
+    .reveal .progress { color: var(--acc); }
+    .reveal .slide-number { background: rgba(40,25,8,.7); color: var(--candle); }
+
+    /* Subtle slide-in for the cinematic feel */
+    .reveal section .fade-up {
+      opacity: 0; transform: translateY(12px);
+      animation: fade-up .8s ease forwards;
+    }
+    .reveal section.present .fade-up { animation: fade-up .8s ease forwards; }
+    @keyframes fade-up { to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ============================================================== -->
+      <!-- 01 — Cover                                                       -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">A DimOS × Hogwarts Mischief</div>
+        <h1>The Wrath of Filch</h1>
+        <p class="sub">Send the hound to hide the phones — before the caretaker takes them forever.</p>
+
+        <div class="team-frame">
+          <div class="label">Team</div>
+          <div class="name">Jamjam</div>
+          <div class="members">
+            Harold &nbsp;·&nbsp; 香菇鸡丁 &nbsp;·&nbsp; Titian &nbsp;·&nbsp; 字泉<br/>
+            Kai &nbsp;·&nbsp; Gale &nbsp;·&nbsp; Pollux
+          </div>
+        </div>
+
+        <div class="tags">
+          <span class="tag">DimOS</span>
+          <span class="tag">Unitree Go2</span>
+          <span class="tag">YOLO-E</span>
+          <span class="tag">WebRTC</span>
+          <span class="tag">A* Planner</span>
+        </div>
+
+        <div class="pagefoot">
+          <span>github.com/jamjamDimos/dimos/tree/jamjam_ui</span>
+          <span>Mischief managed.</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 02 — Story                                                       -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">Once upon a curfew</div>
+        <h2>It's the witching hour at Hogwarts.</h2>
+        <div class="quote-block">
+          Across the dorms, students still scroll their phones beneath the covers.
+          Argus Filch prowls the corridors — and any phone he finds
+          is gone forever.
+        </div>
+        <p class="hero-line" style="margin-top: 1.4em;">
+          Tonight, a <strong>Unitree Go2</strong> is your familiar.<br/>
+          Save the night.
+        </p>
+
+        <div class="pagefoot">
+          <span>Team Jamjam</span><span>02 · The Mischief</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 03 — The Quest                                                   -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">The Quest</div>
+        <h2>Win Conditions</h2>
+
+        <div class="quest-card">
+          <div class="h">To Beat Filch by Dawn</div>
+          <ul>
+            <li>Spot every student who appears on the parchment.</li>
+            <li>Click their face — send the hound to hide their phone.</li>
+            <li>Reach them all before the bell tolls dawn.</li>
+          </ul>
+        </div>
+
+        <p class="body-line" style="margin-top: 1.5em;">
+          One robot. Seven souls. A finite number of seconds.
+        </p>
+
+        <div class="pagefoot">
+          <span>Team Jamjam</span><span>03 · Win Conditions</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 04 — Architecture (cinematic data-flow)                          -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">Under the parchment</div>
+        <h2>How it works</h2>
+
+        <div class="pipeline" style="margin-top: 0.6em;">
+          <div class="step">camera<div class="small">/color_image</div></div>
+          <span class="gt">▸</span>
+          <div class="step acc">YOLO-E<div class="small">open-vocab + BoT-SORT</div></div>
+          <span class="gt">▸</span>
+          <div class="step acc">BBoxSelection<div class="small">sole writer</div></div>
+          <span class="gt">▸</span>
+          <div class="step acc">TargetLock<div class="small">debounce + reassoc</div></div>
+        </div>
+
+        <div class="pipeline" style="margin-top: 18px;">
+          <div class="step">Map click<div class="small">/free space</div></div>
+          <span class="gt">▸</span>
+          <div class="step">A* Planner<div class="small">nav_cmd_vel</div></div>
+          <span class="gt">▸</span>
+          <div class="step acc">MovementManager<div class="small">tele ▷ nav · L2+B above all</div></div>
+          <span class="gt">▸</span>
+          <div class="step">Go2 WebRTC<div class="small">real / MuJoCo</div></div>
+        </div>
+
+        <p class="body-line" style="margin-top: 1.6em; max-width: 50em;">
+          <strong>One source of truth.</strong> Rerun click and web click both feed
+          the same <code>BBoxSelectionModule</code>.<br/>
+          <strong>Exclusivity.</strong> Picking a face cancels nav; clicking
+          a point cancels follow — one gesture, one outcome.
+        </p>
+
+        <div class="pagefoot">
+          <span>Team Jamjam</span><span>04 · Architecture</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 05 — State machines                                              -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">Robustness, not just a demo</div>
+        <h2>Two state machines worth showing</h2>
+
+        <div class="duo" style="margin-top: 0.8em;">
+          <div class="col">
+            <h3>TargetLock FSM</h3>
+            <div class="fsm">
+              <div class="st start">unselected</div>
+              <div class="arr">▸ bbox set</div>
+              <div class="st acc">locked</div>
+              <div class="arr">▸ id miss</div>
+              <div></div><div></div><div></div>
+              <div class="st">searching</div>
+              <div class="arr">▸ re-found</div>
+              <div class="st acc">locked</div>
+              <div></div>
+              <div></div><div></div>
+              <div class="st">searching</div>
+              <div class="arr">▸ timeout</div>
+              <div class="st">lost</div>
+            </div>
+            <p class="body-line">
+              <em>searching</em> rescues brief occlusions —
+              the lock returns the moment the person reappears.
+            </p>
+          </div>
+
+          <div class="col">
+            <h3>MovementManager Priority</h3>
+            <div class="tile" style="background: rgba(255,248,225,.65);">
+              <div class="b" style="font-size: 1.05rem; line-height: 1.7;">
+                <div><strong>1.</strong> <code>L2 + B</code> hardware damp — above the stack</div>
+                <div><strong>2.</strong> <code>tele_cmd_vel</code> wins on any keypress</div>
+                <div><strong>3.</strong> <code>nav_cmd_vel</code> resumes after 1 s silence</div>
+                <div><strong>4.</strong> Follow task ⇒ <em>idle</em> on <code>stop_movement</code></div>
+              </div>
+            </div>
+            <p class="body-line">
+              The human is always able to interrupt the autonomous loop —
+              by design, by layer.
+            </p>
+          </div>
+        </div>
+
+        <div class="pagefoot">
+          <span>Team Jamjam</span><span>05 · State Machines</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 06 — What we built                                               -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">On top of <code>jamjam/jamjam</code></div>
+        <h2>What <code>jamjam</code> adds</h2>
+
+        <div class="tiles c3">
+          <div class="tile">
+            <div class="badge">01 · APP</div>
+            <div class="h">The Marauder's Map</div>
+            <div class="b">
+              A new <code>dimos/apps/</code> namespace.
+              Parchment web UI on <code>:7782</code> — click a face, click a
+              point, drive with WASD. ~1.7k lines of HTML+JS, fully offline.
+            </div>
+          </div>
+          <div class="tile">
+            <div class="badge">02 · PERCEPTION</div>
+            <div class="h">World-frame distance estimation</div>
+            <div class="b">
+              The naïve <em>LiDAR-into-bbox</em> approach broke on real data
+              (sparse cloud, missing edge depth). We pivoted to
+              <strong>TF reprojection + <code>Detection3DPC.from_2d</code></strong> over the
+              voxel map — robot↔target distance now lives in world frame,
+              and the follower's gone <strong>10× more robust</strong>.
+            </div>
+          </div>
+          <div class="tile">
+            <div class="badge">03 · TOOLING</div>
+            <div class="h">Auto-logged runner</div>
+            <div class="b">
+              <code>scripts/run-blueprint.sh</code> · <code>SIM=mujoco</code>
+              / <code>REPLAY=1</code> / <code>ROBOT_IP=…</code> · auto-rotated
+              logs · <code>mjpython</code> on macOS for MuJoCo's GL context.
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.6em;">
+          <span class="metric"><span class="num">50</span><span class="lbl">files added</span></span>
+          <span class="metric"><span class="num">1</span><span class="lbl">commit, additive</span></span>
+          <span class="metric"><span class="num">0</span><span class="lbl">jamjam files modified</span></span>
+        </div>
+
+        <div class="pagefoot">
+          <span>Team Jamjam</span><span>06 · The Build</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 07 — UI feel                                                     -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">Designed to feel like magic</div>
+        <h2>The Parchment</h2>
+
+        <p class="hero-line" style="max-width: 30em;">
+          A scroll unfurls. Characters ignite in candle-gold,
+          then settle into ink. One quill cursor. One soundtrack.
+        </p>
+
+        <div class="tiles c3" style="max-width: 80vw; margin-top: 0.4em;">
+          <div class="tile">
+            <div class="h">Cinematic intro</div>
+            <div class="b">
+              Scroll unfurls in 1.6 s. 4 story beats reveal letter-by-letter
+              with a gold-to-ink glow. Skippable in one key.
+            </div>
+          </div>
+          <div class="tile">
+            <div class="h">Click anything, anywhere</div>
+            <div class="b">
+              Face on the map → track. Free space → navigate.
+              Gallery face → swap target. <em>Same gesture, same outcome.</em>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="h">Looped soundtrack</div>
+            <div class="b">
+              <em>Potion Latch</em> on autoplay-with-mute → unmuted on the
+              first interaction. The only autoplay shape every browser
+              actually allows.
+            </div>
+          </div>
+        </div>
+
+        <div class="pagefoot">
+          <span>Team Jamjam</span><span>07 · The Feel</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 08 — Engineering wins                                            -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">Where jamjam earned its scars</div>
+        <h2>The bugs worth telling</h2>
+
+        <div class="duo">
+          <div class="col">
+            <h3>① Distance estimation broke on real data</h3>
+            <p class="body-line">
+              The obvious approach — <em>shoot LiDAR rays into the bbox</em> —
+              looked solid until sparse point clouds left holes at the
+              person's edges. The follower stuttered, sometimes lunged.
+            </p>
+            <p class="body-line">
+              We pivoted: take the bbox center, push it back through the
+              <strong>TF tree into world frame</strong>, then ask the voxel
+              map (<code>Detection3DPC.from_2d</code>) where the target
+              actually sits in 3D.
+            </p>
+            <p class="body-line">
+              <strong>Robot ↔ target distance in world coordinates.</strong>
+              Edge-case point clouds no longer derail the follow.
+              <em>An order of magnitude more robust.</em>
+            </p>
+          </div>
+          <div class="col">
+            <h3>② Three drivers, one wheel</h3>
+            <p class="body-line">
+              <code>tele_cmd_vel</code>, the bbox follower, and the planner
+              all want to write <code>cmd_vel</code>. Letting any two of them
+              fire simultaneously is how robots run into things.
+            </p>
+            <p class="body-line">
+              Our rule lives in two places, by design:
+            </p>
+            <div class="tile" style="background: rgba(255,248,225,.65); margin-top: 6px;">
+              <div class="b" style="line-height: 1.65; font-size: 1rem;">
+                ✦ Server-side <code>select</code> publishes
+                  <code>stop_movement=True</code> <em>before</em> adopting the new face.<br/>
+                ✦ Server-side <code>navigate</code> clears the bbox selection
+                  <em>before</em> the planner takes the wheel.<br/>
+                ✦ <code>MovementManager</code> suppresses
+                  <code>nav_cmd_vel</code> for 1 s after any teleop keypress.
+              </div>
+            </div>
+            <p class="body-line" style="margin-top: 0.6em;">
+              <strong>One gesture, one outcome.</strong>
+              The autonomous loop never fights the human.
+            </p>
+          </div>
+        </div>
+
+        <div class="pagefoot">
+          <span>Team Jamjam</span><span>08 · The Scars</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 09 — Try it / Next                                               -->
+      <!-- ============================================================== -->
+      <section data-transition="fade">
+        <div class="kicker">The hound awaits</div>
+        <h2>Try it · in 30 seconds</h2>
+
+        <pre><code>git clone -b jamjam_ui \
+  https://github.com/jamjamDimos/dimos.git
+cd dimos
+
+# MuJoCo simulation — no hardware needed
+SIM=mujoco scripts/run-blueprint.sh
+open http://localhost:7782/</code></pre>
+
+        <div class="tiles c3" style="margin-top: 1.4em; max-width: 70vw;">
+          <div class="tile">
+            <div class="h">Filch as an NPC</div>
+            <div class="b">A red wandering sprite. Whoever reaches the phone first wins.</div>
+          </div>
+          <div class="tile">
+            <div class="h">Multi-dog Houses</div>
+            <div class="b">One Go2 per House. Race or cooperate.</div>
+          </div>
+          <div class="tile">
+            <div class="h">Offline LLM voices</div>
+            <div class="b"><code>qwen3:4b</code> already pre-downloaded — per-character lines.</div>
+          </div>
+        </div>
+
+        <p class="hero-line" style="margin-top: 1.6em; font-style: italic;">
+          Mischief managed.
+        </p>
+
+        <div class="pagefoot">
+          <span>Team Jamjam — Harold · 香菇鸡丁 · Titian · 字泉 · Kai · Gale · Pollux</span>
+          <span>09 · Fin.</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.5/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      controls: true,
+      progress: true,
+      transition: 'fade',
+      // Logical canvas — reveal scales to fit the viewport while keeping
+      // aspect ratio. 1920×1080 = the modern projector default; combined
+      // with center/margin 0 below the canvas truly fills the screen.
+      width: 1920,
+      height: 1080,
+      margin: 0,
+      center: true,
+      // Avoid the global content-scaling cap so big titles can actually
+      // render large on 4K screens.
+      maxScale: 2.5,
+      minScale: 0.4,
+    });
+  </script>
+</body>
+</html>
